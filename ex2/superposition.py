@@ -31,7 +31,7 @@ def main() -> None:
 
     print(f"\nResult {SHOTS} shots : {counts}")
 
-    fig_hist = plot_histogram(counts, title="Superpos 1/sqrt(2)(|0>+|1>)")
+    fig_hist = plot_histogram(counts, title="Superposition - 1/sqrt(2)(|0>+|1>)")
     fig_hist.savefig(OUTPUT_DIR / "histogram_superposition.png")
     print("save here (.png)")
 
