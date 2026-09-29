@@ -4,7 +4,6 @@ from pathlib import Path
 # import ibm_runtime_utils.py
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-# flake8 : noqa : E402
 from ibm_runtime_utils import get_service
 from qiskit_aer import Aer
 
@@ -16,7 +15,7 @@ def list_simulators() -> None:
 
 def list_real_backends() -> None:
     service = get_service()
-    backends = service.backend()
+    backends = service.backends()
 
     print("Real Quantum Computers:")
     if not backends:
@@ -38,5 +37,5 @@ def main() -> None:
     except Exception as exc:
         sys.exit(f"Error with IBM Platform : {exc}")
 
-if __name__ = "__main__":
+if __name__ == "__main__":
     main()

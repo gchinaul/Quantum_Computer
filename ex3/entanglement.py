@@ -1,6 +1,9 @@
 # 2 qbits for Bell state 1/sqrt(2) * (|00> + |11>)
 # with Hadamard and intrication local exec with 500 shots
 
+
+import matplotlib
+matplotlib.use('Agg')
 from pathlib import Path
 
 from qiskit import QuantumCircuit, transpile
@@ -13,7 +16,7 @@ SHOTS = 500
 def build_circuit() -> QuantumCircuit:
     qc = QuantumCircuit(2, 2, name="bell_state")
     qc.h(0)         #q0
-    qc.xc(0, 1)     #q1 copy q0 state
+    qc.cx(0, 1)     #q1 copy q0 state
     qc.measure([0, 1], [0, 1])
     return qc
 

@@ -2,6 +2,9 @@
 # with Hadamard and intrication local exec with 500 shots
 # but real quantum computer now
 
+
+import matplotlib
+matplotlib.use('Agg')
 import sys
 from pathlib import Path
 
@@ -19,7 +22,7 @@ SHOTS = 500
 def build_circuit() -> QuantumCircuit:
     qc = QuantumCircuit(2, 2, name="bell_state")
     qc.h(0)         #q0
-    qc.xc(0, 1)     #q1 copy q0 state
+    qc.cx(0, 1)     #q1 copy q0 state
     qc.measure([0, 1], [0, 1])
     return qc
 

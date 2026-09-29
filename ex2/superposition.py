@@ -2,6 +2,12 @@
 # with Hadmard door (H)
 # exec with localy simulator AER with 500 shots, result plot_histo
 
+# Source - https://stackoverflow.com/a/65302506
+# Posted by Andrea
+# Retrieved 2026-09-29, License - CC BY-SA 4.0
+
+import matplotlib
+matplotlib.use('Agg')
 from pathlib import Path
 
 from qiskit import QuantumCircuit, transpile
@@ -26,7 +32,7 @@ def main() -> None:
 
     simulator = AerSimulator()
     compiled = transpile(qc, simulator)
-    result = simulator.run(compiled, shot=SHOTS).result()
+    result = simulator.run(compiled, shots=SHOTS).result()
     counts = result.get_counts()
 
     print(f"\nResult {SHOTS} shots : {counts}")
